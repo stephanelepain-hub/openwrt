@@ -14,12 +14,15 @@ GL-AXT1800 (`glinet,gl-axt1800`). It is based on OpenWrt commit
 - The generated manifest contains the expected MMC/SD, ext4, PWM-fan,
   Wi-Fi, LuCI, Samba, Lighttpd WebDAV, Dropbear, and OpenSSH SFTP support.
 - All files listed in the generated `sha256sums` passed verification.
+- On 2026-08-21, the sysupgrade image's SHA-256 was verified on the production
+  GL-AXT1800 and `sysupgrade -T` accepted it with status 0. The image was
+  removed from the router's temporary RAM filesystem after the test.
 
-The images have not yet been validated on physical hardware. In particular,
-the critical acceptance test is mounting and using the existing SD card after
-cold boots. A successful build does not prove that test. Do not install the
-sysupgrade image on a production router until recovery access and rollback are
-available and the storage tests have passed.
+The new images have not been booted on physical hardware. In particular, the
+critical acceptance test is mounting and using the existing SD card after cold
+boots under the new kernel. A successful build and `sysupgrade -T` do not prove
+that test. Do not install the sysupgrade image on a production router until
+recovery access and rollback are available and the storage tests have passed.
 
 ## Source locks
 
